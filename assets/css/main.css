@@ -1,0 +1,154 @@
+/* Base styles mimicking Aura Design System */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #EAEAE5;
+    color: #1C1C1C;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient Noise Overlay for Cinematic Texture */
+.bg-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035; /* Very subtle */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Performance hints for animations */
+.will-change-transform { will-change: transform; }
+.will-change-opacity { will-change: opacity; }
+
+/* Typography utils */
+.text-balance {
+    text-wrap: balance;
+}
+
+/* Video Gradient Mask for smooth integration */
+.video-mask {
+    mask-image: linear-gradient(to right, transparent 0%, black 15%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%);
+}
+
+/* GEMINI PREMIUM EFFECTS (Dobra 2) */
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes shimmer { from { transform: translateX(-100%) skewX(-15deg); } to { transform: translateX(200%) skewX(-15deg); } }
+
+.flashlight-card-light { position: relative; }
+.flashlight-card-light::before {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    border-radius: 16px;
+    background: radial-gradient(500px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.8), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    pointer-events: none;
+    z-index: -1;
+}
+.flashlight-card-light:hover::before { opacity: 1; }
+
+/* GEMINI BORDER GLOW EFFECT (Dobra 4) */
+[style*="--border-gradient"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: var(--border-radius-before, inherit);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    background: var(--border-gradient);
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .video-mask {
+        mask-image: linear-gradient(to top, transparent 0%, black 25%);
+        -webkit-mask-image: linear-gradient(to top, transparent 0%, black 25%);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EAEAE5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+}
+
+/* Noise Texture overlay */
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Hide elements before GSAP handles them */
+.hero-headline,
+.hero-desc,
+.hero-ctas,
+.hero-eyebrow-text,
+.hero-editorial,
+.hero-scroll-indicator {
+    visibility: hidden;
+}
+
+/* Clean character splits (Blur In Ready) */
+.char {
+    transform: translateY(115%);
+    opacity: 0;
+    filter: blur(8px);
+}
+
+/* Elements Blur States */
+.element-blur {
+    filter: blur(8px);
+}
+
+/* Dark gradient overlay to ensure text contrast over full video */
+.video-contrast-overlay {
+    background: linear-gradient(90deg,
+            rgba(234, 234, 229, 0.95) 0%,
+            rgba(234, 234, 229, 0.75) 40%,
+            transparent 100%);
+}
+
+@media (max-width: 768px) {
+    .video-contrast-overlay {
+        background: linear-gradient(0deg,
+                rgba(234, 234, 229, 0.95) 0%,
+                rgba(234, 234, 229, 0.6) 60%,
+                transparent 100%);
+    }
+}
+
+/* Hollow Text Effect from Reference (Preserves spacing) */
+.text-hollow {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #1c1917;
+    /* Extra hint to split-type to treat this normally */
+    display: inline-block;
+}

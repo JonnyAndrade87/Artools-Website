@@ -59,112 +59,8 @@
         }
     </script>
 
-    <style>
-        /* Base styles mimicking Aura Design System */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #EAEAE5;
-            color: #1C1C1C;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Typography utils */
-        .text-balance {
-            text-wrap: balance;
-        }
-
-        /* Video Gradient Mask for smooth integration */
-        .video-mask {
-            mask-image: linear-gradient(to right, transparent 0%, black 15%);
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%);
-        }
-
-        @media (max-width: 768px) {
-            .video-mask {
-                mask-image: linear-gradient(to top, transparent 0%, black 25%);
-                -webkit-mask-image: linear-gradient(to top, transparent 0%, black 25%);
-            }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #EAEAE5;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #d6d3d1;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #a8a29e;
-        }
-
-        /* Noise Texture overlay */
-        .noise {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.035;
-            pointer-events: none;
-            z-index: 9999;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* Hide elements before GSAP handles them */
-        .hero-headline,
-        .hero-desc,
-        .hero-ctas,
-        .hero-eyebrow-text,
-        .hero-editorial,
-        .hero-scroll-indicator {
-            visibility: hidden;
-        }
-
-        /* Clean character splits (Blur In Ready) */
-        .char {
-            transform: translateY(115%);
-            opacity: 0;
-            filter: blur(8px);
-        }
-
-        /* Elements Blur States */
-        .element-blur {
-            filter: blur(8px);
-        }
-
-        /* Dark gradient overlay to ensure text contrast over full video */
-        .video-contrast-overlay {
-            background: linear-gradient(90deg,
-                    rgba(234, 234, 229, 0.95) 0%,
-                    rgba(234, 234, 229, 0.75) 40%,
-                    transparent 100%);
-        }
-
-        @media (max-width: 768px) {
-            .video-contrast-overlay {
-                background: linear-gradient(0deg,
-                        rgba(234, 234, 229, 0.95) 0%,
-                        rgba(234, 234, 229, 0.6) 60%,
-                        transparent 100%);
-            }
-        }
-
-        /* Hollow Text Effect from Reference (Preserves spacing) */
-        .text-hollow {
-            color: transparent;
-            -webkit-text-stroke: 1.5px #1c1917;
-            /* Extra hint to split-type to treat this normally */
-            display: inline-block;
-        }
-    </style>
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="assets/css/main.css">
 </head>
 
 <body class="antialiased selection:bg-stone-800 selection:text-white">
@@ -172,31 +68,34 @@
     <!-- Global Noise Texture -->
     <div class="noise z-50"></div>
 
-    <!-- HEADER -->
-    <header class="fixed top-0 w-full z-50 transition-transform duration-500" id="navbar">
+    <!-- Global Subtle Noise Texture -->
+    <div class="bg-noise"></div>
+
+    <!-- Navigation Header -->
+    <header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-500 will-change-transform bg-[#EAEAE5]/80 backdrop-blur-md border-b border-stone-300/50 shadow-sm">
         <div class="max-w-[1440px] mx-auto flex justify-between items-center px-6 py-4">
             <!-- Logo -->
-            <div class="flex items-center gap-3 cursor-pointer group">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="if(window.lenis)lenis.scrollTo('#hero-track')">
                 <div
-                    class="w-8 h-8 bg-stone-900 text-white flex items-center justify-center rounded-sm group-hover:bg-stone-800 transition-colors">
-                    <iconify-icon icon="solar:pen-bold-duotone" class="text-xl"></iconify-icon>
+                    class="w-8 h-8 bg-stone-900 text-white flex items-center justify-center rounded-sm group-hover:bg-stone-800 transition-colors shadow-inner overflow-hidden">
+                    <iconify-icon icon="solar:pen-bold-duotone" class="text-xl group-hover:rotate-12 group-hover:scale-110 transition-all duration-300"></iconify-icon>
                 </div>
-                <span class="font-display font-medium tracking-tight text-lg">ART<span
+                <span class="font-display font-medium tracking-tight text-lg text-stone-900">ART<span
                         class="text-stone-400">TOOLS</span></span>
             </div>
 
             <!-- Center Nav -->
             <nav class="hidden md:flex items-center gap-12 text-xs font-mono uppercase tracking-widest text-stone-500">
-                <a href="#overview" class="hover:text-stone-900 transition-colors">Visão Geral</a>
-                <a href="#design" class="hover:text-stone-900 transition-colors">Design</a>
-                <a href="#performance" class="hover:text-stone-900 transition-colors">Performance</a>
+                <a href="#hero-track" class="hover:text-stone-900 transition-colors">Visão Geral</a>
+                <a href="#features" class="hover:text-stone-900 transition-colors">Performance</a>
+                <a href="#craftsmanship" class="hover:text-stone-900 transition-colors">Design</a>
             </nav>
 
             <!-- CTA -->
-            <button
-                class="px-5 py-2.5 bg-stone-900 text-white rounded-sm text-xs font-mono uppercase tracking-widest hover:bg-stone-700 hover:-translate-y-px transition-all flex items-center gap-2 shadow-lg shadow-stone-900/10">
+            <a href="#smart-core"
+                class="px-5 py-2.5 bg-stone-900 text-white rounded-sm text-xs font-mono uppercase tracking-widest hover:bg-stone-700 hover:-translate-y-px transition-all flex items-center gap-2 shadow-lg shadow-stone-900/20">
                 Pré-venda
-            </button>
+            </a>
         </div>
     </header>
 
@@ -205,17 +104,17 @@
     <div id="hero-track" class="relative h-[400vh] w-full bg-[#EAEAE5]">
 
         <!-- STICKY HERO WRAPPER -->
-        <section class="hero-sticky sticky top-0 h-screen w-full overflow-hidden flex items-center bg-stone-900">
+        <section class="hero-sticky sticky top-0 h-screen w-full overflow-hidden flex items-center bg-[#EAEAE5]">
 
             <!-- FULLSCREEN VIDEO -->
             <div class="absolute inset-0 w-full h-full z-0 flex items-center justify-center">
                 <!-- Loader Pulse -->
                 <div
-                    class="video-loader absolute inset-0 bg-stone-900 animate-pulse flex items-center justify-center z-10">
-                    <iconify-icon icon="line-md:loading-loop" class="text-stone-400 text-3xl"></iconify-icon>
+                    class="video-loader absolute inset-0 bg-[#EAEAE5] animate-pulse flex items-center justify-center z-10">
+                    <iconify-icon icon="line-md:loading-loop" class="text-stone-500 text-3xl"></iconify-icon>
                 </div>
                 <!-- Video Element configured for Apple-like scrub -->
-                <video id="hero-video" src="assets/raw_files/video2.mp4" playsinline muted preload="auto"
+                <video id="hero-video" src="assets/videos/video2.mp4" playsinline muted preload="auto"
                     class="w-full h-full object-cover object-center pointer-events-none opacity-0 transition-opacity duration-1000">
                 </video>
             </div>
@@ -273,21 +172,21 @@
                     </div>
 
                     <!-- CTAs -->
-                    <div class="hero-ctas flex flex-wrap gap-4 md:gap-6 mt-2">
+                    <div class="hero-ctas flex flex-wrap gap-4 md:gap-6 mt-2 relative z-50">
                         <!-- Primary Purchase -->
-                        <button
+                        <a href="#smart-core"
                             class="px-8 py-4 bg-stone-900 text-white rounded-sm text-xs md:text-sm font-medium hover:bg-stone-700 hover:-translate-y-1 transition-all shadow-xl shadow-stone-900/20 flex items-center gap-3 group">
                             Comprar Agora
                             <iconify-icon icon="solar:cart-large-minimalistic-linear"
                                 class="text-lg group-hover:scale-110 transition-transform"></iconify-icon>
-                        </button>
+                        </a>
 
                         <!-- Secondary Explore -->
-                        <button
-                            class="px-8 py-4 border border-stone-900/20 hover:border-stone-900 hover:bg-stone-100/50 backdrop-blur-sm text-stone-900 rounded-sm text-xs md:text-sm font-medium transition-all flex items-center gap-2">
+                        <a href="#features"
+                            class="px-8 py-4 border border-stone-900/20 hover:border-stone-900 hover:bg-stone-200/80 text-stone-900 rounded-sm text-xs md:text-sm font-medium transition-all flex items-center gap-2">
                             <iconify-icon icon="solar:magnifer-linear" class="text-lg"></iconify-icon>
                             Explorar Detalhes
-                        </button>
+                        </a>
                     </div>
 
                     <!-- Scroll Prompt (Desktop) -->
@@ -338,171 +237,318 @@
         </section>
     </div>
 
+    <!-- FEATURES SECTION (DOBRA 2) -->
+    <section id="features" class="relative w-full bg-[#EAEAE5] py-32 overflow-hidden border-t border-stone-300/50">
+        
+        <!-- Premium Ambient Backgrounds with Motion -->
+        <div class="absolute inset-0 bg-grid opacity-[0.25] pointer-events-none mix-blend-overlay"></div>
+        
+        <!-- Continuous Marquee Texture (Gemini Template) -->
+        <div class="absolute top-[35%] left-0 w-[200%] pointer-events-none mix-blend-overlay z-0 overflow-hidden opacity-[0.03]">
+            <div class="flex animate-[marquee_40s_linear_infinite] whitespace-nowrap gap-16 items-center">
+                <span class="text-[12rem] font-display font-medium text-transparent [-webkit-text-stroke:2px_#000] uppercase tracking-tighter">Molecular Precision</span>
+                <span class="text-[12rem] font-display font-medium text-transparent [-webkit-text-stroke:2px_#000] uppercase tracking-tighter">Aerospace Grade</span>
+                <span class="text-[12rem] font-display font-medium text-transparent [-webkit-text-stroke:2px_#000] uppercase tracking-tighter">Molecular Precision</span>
+                <span class="text-[12rem] font-display font-medium text-transparent [-webkit-text-stroke:2px_#000] uppercase tracking-tighter">Aerospace Grade</span>
+            </div>
+        </div>
+
+        <!-- Glowing Orbs (Animated) -->
+        <div class="absolute top-[10%] left-[-10%] w-[800px] h-[800px] bg-white/40 rounded-full blur-[120px] pointer-events-none animate-[pulse_8s_ease-in-out_infinite]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-stone-300/40 rounded-full blur-[100px] pointer-events-none mix-blend-multiply animate-[pulse_12s_ease-in-out_infinite]"></div>
+
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 relative z-10">
+
+            <!-- Section Header (Restored layout based on reference) -->
+            <div class="mb-16 md:mb-32 flex flex-col items-start max-w-2xl relative">
+                <div class="overflow-hidden mb-4">
+                    <span class="feature-label text-[10px] font-mono font-bold text-stone-400 uppercase tracking-widest block transform translate-y-full">Technology</span>
+                </div>
+                <h2 class="feature-title text-[2.5rem] md:text-5xl lg:text-[4.5rem] leading-[1.05] font-display font-medium tracking-tight mb-8">
+                    <span class="text-stone-900 block overflow-hidden"><span class="block transform translate-y-full">Engenharia Suíça.</span></span>
+                    <span class="text-stone-400 block overflow-hidden"><span class="block transform translate-y-full">Precisão Molecular.</span></span>
+                </h2>
+                <div class="overflow-hidden">
+                    <p class="feature-subtitle text-stone-500 font-sans text-lg md:text-xl font-light leading-relaxed transform translate-y-full">
+                        Nossa arquitetura de fluxo proprietária sincroniza a deposição de tinta em tempo real. Construída sobre um chassi de alumínio aeroespacial usinado em CNC de 5 eixos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Content Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch w-full">
+                
+                <!-- Left: Visual/Card (Span 7) -->
+                <div class="feature-visual-col lg:col-span-7 relative w-full min-h-[400px] lg:min-h-0 group cursor-default">
+                    
+                    <!-- BEAM ANIMATION EFFECT (Gemini Template) -->
+                    <div class="absolute -inset-[2px] rounded-[26px] overflow-hidden opacity-0 group-hover:opacity-100 transition duration-700 pointer-events-none z-0">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] bg-[conic-gradient(from_0deg,transparent_0_340deg,rgba(0,0,0,0.3)_360deg)] animate-[spin_3s_linear_infinite]"></div>
+                    </div>
+
+                    <!-- Photo Frame perfectly matches right column height using absolute filling of stretched grid cell -->
+                    <div class="absolute inset-0 overflow-hidden rounded-[24px] shadow-2xl bg-stone-900 border border-stone-200 transform transition-transform duration-700 ease-out group-hover:scale-[1.01] z-10" style="-webkit-mask-image:-webkit-radial-gradient(white,black); mask-image:radial-gradient(white,black)">
+                        <!-- Subtle Inner Shadow Overlay for depth -->
+                        <div class="absolute inset-0 z-10 shadow-[inset_0_0_80px_rgba(0,0,0,0.6)] pointer-events-none mix-blend-multiply"></div>
+                        <img src="assets/images/Caneta_publi.png" alt="Artools Pen Engineering" class="feature-img w-full h-full object-cover object-center transform scale-[1.15]">
+                        
+                        <!-- Premium Tech Badge Overlay (with Shimmer effect) -->
+                        <div class="absolute top-6 left-6 z-20 backdrop-blur-xl bg-white/10 border border-white/40 p-3 md:p-4 rounded-2xl flex items-center gap-4 transform -translate-y-4 opacity-0 transition-all duration-700 ease-out group-hover:translate-y-0 group-hover:opacity-100 shadow-[0_8px_32px_rgba(0,0,0,0.2)] overflow-hidden">
+                            <!-- Shimmer Sweep layer -->
+                            <div class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover:animate-[shimmer_2s_infinite] group-hover:opacity-100 pointer-events-none"></div>
+
+                            <div class="w-10 h-10 rounded-full bg-white/30 flex items-center justify-center shadow-inner relative z-10">
+                                <span class="w-3 h-3 bg-stone-100 rounded-full animate-pulse shadow-[0_0_15px_rgba(255,255,255,0.8)]"></span>
+                            </div>
+                            <div class="relative z-10">
+                                <span class="block text-[9px] font-mono uppercase tracking-widest text-white/90 drop-shadow-md">Engenharia Ativa</span>
+                                <span class="block text-sm md:text-base font-display font-medium text-white tracking-wide drop-shadow-lg">AURA CORE V2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Benefits List (Span 5) -->
+                <!-- py container defines the height for the grid row -->
+                <div class="lg:col-span-5 flex flex-col justify-between py-2 lg:py-6 gap-6 lg:pl-8 xl:pl-16 max-w-lg mx-auto lg:mx-0 lg:ml-auto w-full relative group/list">
+                    
+                    <!-- Grid Lines Behind List (Aura System) -->
+                    <div class="absolute left-0 top-0 bottom-0 w-[1px] bg-stone-300/50 hidden lg:block"></div>
+
+                    <!-- Item 1 (Flashlight enabled) -->
+                    <div class="feature-item flashlight-card-light relative flex gap-6 md:gap-8 items-start p-6 -ml-6 rounded-2xl cursor-default transition-all duration-500 group-hover/list:opacity-40 hover:!opacity-100 hover:!scale-[1.02] group">
+                        <!-- Animated Top Border (Moved inside to look cleaner with rounded bg) -->
+                        <div class="absolute top-0 left-6 right-6 h-[1px] bg-stone-300/50 transition-colors duration-500 overflow-hidden">
+                            <div class="w-full h-full bg-stone-900 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out"></div>
+                        </div>
+                        
+                        <div class="flex-shrink-0 mt-1.5 opacity-50 group-hover:opacity-100 transition-opacity duration-500 z-10">
+                            <span class="text-[10px] font-mono font-bold text-stone-900 uppercase tracking-widest block transform group-hover:translate-x-1 transition-transform duration-500">
+                                01
+                            </span>
+                        </div>
+                        <div class="transform group-hover:translate-x-2 transition-transform duration-500 ease-out z-10">
+                            <h3 class="text-[1.35rem] md:text-[1.5rem] font-display font-medium text-stone-900 mb-2.5 tracking-tight group-hover:text-stone-800">Alumínio Aeroespacial</h3>
+                            <p class="text-[14px] font-sans text-stone-500 leading-relaxed text-balance transition-colors duration-500 group-hover:text-stone-700">
+                                Estrutura monobloco usinada em Alumínio 6061-T6. Leveza extrema (14g) com resistência estrutural de nível militar. Zero vibração.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 (Flashlight enabled) -->
+                    <div class="feature-item flashlight-card-light relative flex gap-6 md:gap-8 items-start p-6 -ml-6 rounded-2xl cursor-default transition-all duration-500 group-hover/list:opacity-40 hover:!opacity-100 hover:!scale-[1.02] group">
+                        <div class="absolute top-0 left-6 right-6 h-[1px] bg-stone-300/50 transition-colors duration-500 overflow-hidden">
+                            <div class="w-full h-full bg-stone-900 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out"></div>
+                        </div>
+
+                        <div class="flex-shrink-0 mt-1.5 opacity-50 group-hover:opacity-100 transition-opacity duration-500 z-10">
+                            <span class="text-[10px] font-mono font-bold text-stone-900 uppercase tracking-widest block transform group-hover:translate-x-1 transition-transform duration-500">
+                                02
+                            </span>
+                        </div>
+                        <div class="transform group-hover:translate-x-2 transition-transform duration-500 ease-out z-10">
+                            <h3 class="text-[1.35rem] md:text-[1.5rem] font-display font-medium text-stone-900 mb-2.5 tracking-tight group-hover:text-stone-800">Fluxo Híbrido</h3>
+                            <p class="text-[14px] font-sans text-stone-500 leading-relaxed text-balance transition-colors duration-500 group-hover:text-stone-700">
+                                Sistema de tinta de baixa viscosidade com regulação por capilaridade assistida. O traço nunca falha, independente da velocidade ou ângulo (até 15°).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 (Flashlight enabled) -->
+                    <div class="feature-item flashlight-card-light relative flex gap-6 md:gap-8 items-start p-6 -ml-6 pb-8 rounded-2xl cursor-default transition-all duration-500 group-hover/list:opacity-40 hover:!opacity-100 hover:!scale-[1.02] group">
+                        <div class="absolute top-0 left-6 right-6 h-[1px] bg-stone-300/50 transition-colors duration-500 overflow-hidden">
+                            <div class="w-full h-full bg-stone-900 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out"></div>
+                        </div>
+
+                        <div class="flex-shrink-0 mt-1.5 opacity-50 group-hover:opacity-100 transition-opacity duration-500 z-10">
+                            <span class="text-[10px] font-mono font-bold text-stone-900 uppercase tracking-widest block transform group-hover:translate-x-1 transition-transform duration-500">
+                                03
+                            </span>
+                        </div>
+                        <div class="transform group-hover:translate-x-2 transition-transform duration-500 ease-out z-10">
+                            <h3 class="text-[1.35rem] md:text-[1.5rem] font-display font-medium text-stone-900 mb-2.5 tracking-tight group-hover:text-stone-800">Grip Texturizado</h3>
+                            <p class="text-[14px] font-sans text-stone-500 leading-relaxed text-balance transition-colors duration-500 group-hover:text-stone-700">
+                                Micro-usinagem a laser cria uma superfície de aderência perfeita (Ra 0.8μm) sem acumular resíduos. Controle absoluto em sessões longas.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRAFTSMANSHIP SECTION (DOBRA 3) -->
+    <section id="craftsmanship" class="relative w-full bg-stone-50 border-t border-stone-200 py-32 overflow-hidden text-stone-900">
+        
+        <!-- Abstract Light Noise & Grid -->
+        <div class="absolute inset-0 bg-grid opacity-[0.25] pointer-events-none mix-blend-overlay"></div>
+        <div class="absolute top-[30%] right-[-20%] w-[1000px] h-[1000px] bg-white opacity-80 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <!-- Marquee Background (Oversized, slow moving) -->
+        <div class="absolute top-[15%] left-0 w-full overflow-hidden opacity-[0.03] pointer-events-none -rotate-2 scale-110 select-none">
+            <div class="animate-[marquee_40s_linear_infinite] whitespace-nowrap text-[15rem] font-display font-medium text-transparent [-webkit-text-stroke:2px_#000] tracking-tighter">
+                <span class="mx-12">AURA ARCHITECTURE</span>
+                <span class="mx-12">★</span>
+                <span class="mx-12">PRECISION MILLED</span>
+                <span class="mx-12">★</span>
+                <span class="mx-12">ATOMIC DETAIL</span>
+            </div>
+        </div>
+
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 relative z-10 w-full flex flex-col items-center">
+            
+            <!-- Header Row -->
+            <div class="w-full flex flex-col md:flex-row justify-between items-start md:items-end mb-16 relative gap-8">
+                 <div class="overflow-hidden pb-4">
+                    <h2 class="craft-title text-5xl md:text-7xl lg:text-[7rem] leading-[0.95] font-display font-medium tracking-tighter transform translate-y-[110%]">
+                        A forma pura <br/><span class="text-stone-400">da função.</span>
+                    </h2>
+                 </div>
+                 <div class="md:max-w-[280px] overflow-hidden md:text-right pb-4">
+                    <p class="craft-desc font-mono text-[10px] md:text-xs text-stone-500 uppercase tracking-widest leading-relaxed transform translate-y-[120%]">
+                        03 / O compromisso inabalável com o design sem excessos. Sem parafusos aparentes.
+                    </p>
+                 </div>
+            </div>
+
+            <!-- Massive Parallax Image Container -->
+            <div class="craft-img-wrapper relative w-full aspect-[4/5] md:aspect-[21/9] rounded-[24px] overflow-hidden shadow-2xl bg-white border border-stone-200 transform scale-[0.95] opacity-0" style="-webkit-mask-image:-webkit-radial-gradient(white,black); mask-image:radial-gradient(white,black)">
+                <!-- Gradients for depth and readability (Inverted for Light Theme) -->
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/40 via-transparent to-stone-900/10 z-10 pointer-events-none mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-stone-900/30 via-transparent to-transparent z-10 pointer-events-none mix-blend-multiply"></div>
+                
+                <!-- Fixed absolute link to relative asset for Safari compatibility -->
+                <img src="assets/images/dobra3.png" alt="Artools Craftsmanship Details" class="craft-img absolute inset-0 w-full h-full object-cover object-center transform scale-[1.3] opacity-90 saturate-[0.8]">
+                
+                <!-- Floating Detail Glass Card (Adapted to Light Theme overlay) -->
+                <div class="craft-floating-card absolute bottom-6 left-6 md:bottom-12 md:left-12 z-20 backdrop-blur-xl bg-white/70 border border-white/40 p-6 md:p-8 rounded-2xl w-[90%] md:w-[360px] transform translate-y-12 opacity-0 shadow-[0_8px_32px_rgba(0,0,0,0.15)] group hover:bg-white/90 transition-colors duration-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm border border-stone-100 group-hover:scale-110 group-hover:shadow-md transition-all duration-500">
+                            <iconify-icon icon="solar:scanner-bold-duotone" class="text-stone-900 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-stone-500 block mb-1">Processo Industrial</span>
+                            <span class="font-display font-medium text-lg text-stone-900 tracking-tight">CNC 5 Eixos</span>
+                        </div>
+                    </div>
+                    <p class="font-sans font-normal text-sm text-stone-600 leading-relaxed text-balance">
+                        Cada bloco de liga aeroespacial passa por 4 horas de usinagem contínua antes do jateamento com microesferas de cerâmica.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Specs Grid (Bottom) (Inverted for Light Theme) -->
+            <div class="w-full grid grid-cols-2 lg:grid-cols-4 border-t border-stone-200 mt-24">
+                <div class="craft-stat p-8 md:p-12 border-b lg:border-b-0 border-r border-stone-200 flex flex-col justify-center items-center text-center transform opacity-0 translate-y-8">
+                    <span class="font-display text-4xl lg:text-5xl font-bold mb-2 text-stone-900">0.02<span class="text-lg text-stone-400 font-normal">mm</span></span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-stone-500">Tolerância</span>
+                </div>
+                <div class="craft-stat p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-stone-200 flex flex-col justify-center items-center text-center transform opacity-0 translate-y-8">
+                    <span class="font-display text-4xl lg:text-5xl font-bold mb-2 text-stone-900">400<span class="text-lg text-stone-400 font-normal">h</span></span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-stone-500">Assembly</span>
+                </div>
+                <div class="craft-stat p-8 md:p-12 border-r border-stone-200 flex flex-col justify-center items-center text-center transform opacity-0 translate-y-8">
+                    <span class="font-display text-4xl lg:text-5xl font-bold mb-2 text-stone-900">14<span class="text-lg text-stone-400 font-normal">g</span></span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-stone-500">Massa Seca</span>
+                </div>
+                <div class="craft-stat p-8 md:p-12 flex flex-col justify-center items-center text-center transform opacity-0 translate-y-8">
+                    <span class="font-display text-4xl lg:text-5xl font-bold mb-2 text-stone-900">3M<span class="text-lg text-stone-400 font-normal">+</span></span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-stone-500">Traços Úteis</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SMART CORE SECTION (DOBRA 4) -->
+    <section id="smart-core" class="relative w-full h-[120vh] min-h-[800px] flex items-center justify-center overflow-hidden bg-black">
+        
+        <!-- Video Background -->
+        <video autoplay loop muted playsinline preload="auto" class="absolute inset-0 w-[120%] h-full object-cover z-0">
+            <source src="assets/videos/video.mp4" type="video/mp4" />
+        </video>
+        
+        <!-- Dark Overlay to make Glow Box pop -->
+        <div class="absolute inset-0 bg-stone-900/60 mix-blend-multiply z-10 pointer-events-none"></div>
+
+        <!-- Glow Box Container -->
+        <div class="glow-box-wrapper relative z-20 w-[90%] max-w-lg mx-auto md:ml-auto md:mr-[10%] backdrop-blur-3xl bg-black/40 p-10 md:p-14 rounded-[32px] group shadow-[0_30px_80px_rgba(0,0,0,0.8)] border-0 transform translate-y-32 opacity-0" id="smart-glow-box" style="--border-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.05)); --border-radius-before: 32px;">
+            
+            <!-- Content -->
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-14 h-14 rounded-full bg-stone-900 flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform duration-500 shadow-lg relative overflow-hidden">
+                    <div class="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors"></div>
+                    <iconify-icon icon="solar:cpu-bold-duotone" class="text-3xl text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.7)] animate-pulse relative z-10"></iconify-icon>
+                </div>
+                <div>
+                    <span class="block text-[10px] font-mono uppercase tracking-widest text-stone-400 mb-1">Tecnologia Embarcada</span>
+                    <span class="block text-xl font-display font-medium text-white tracking-tight">Smart Core System</span>
+                </div>
+            </div>
+            
+            <h3 class="text-3xl md:text-5xl font-display font-medium text-white tracking-tighter mb-6 leading-[1.05]">
+                A alma digital <br/>da escrita perfeita.
+            </h3>
+            
+            <p class="text-sm md:text-base text-stone-300 font-sans font-light leading-relaxed mb-10 text-balance">
+                O equilíbrio exato entre a física do fluxo de tinta e a precisão suíça. Um sensor passivo interno estabiliza a pressão atmosférica garantindo um traço sem falhas, independente da altitude.
+            </p>
+            
+            <a href="#smart-core" class="w-full relative flex items-center justify-between text-white py-5 px-6 rounded-2xl overflow-hidden hover:bg-white/10 border border-white/20 transition-all duration-300 group/btn">
+                <span class="text-xs md:text-sm font-bold uppercase tracking-widest z-10">Obtenha Acesso Antecipado</span>
+                <iconify-icon icon="solar:arrow-right-line-duotone" class="text-xl z-10 group-hover/btn:translate-x-1 transition-transform"></iconify-icon>
+            </a>
+            
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="relative w-full bg-black py-5 px-6 md:px-12 border-t border-stone-900 overflow-hidden text-stone-400">
+        <!-- Subtle noise background -->
+        <div class="absolute inset-0 bg-grid opacity-[0.03] pointer-events-none mix-blend-overlay"></div>
+        
+        <div class="max-w-[1280px] mx-auto relative z-10 flex flex-col items-center text-center">
+            
+            <!-- Branding -->
+            <div class="mb-4 cursor-default group flex flex-col items-center">
+                <div class="w-8 h-8 flex items-center justify-center border border-white/10 rounded-full bg-stone-950 mb-2 group-hover:scale-110 transition-transform duration-500 shadow-xl">
+                    <iconify-icon icon="solar:pen-new-square-bold-duotone" class="text-sm text-stone-500 group-hover:text-white transition-colors"></iconify-icon>
+                </div>
+                <h4 class="text-xl font-display font-medium text-white mb-1 tracking-tight">ARTOOLS<span class="text-stone-600 text-xs">®</span></h4>
+                <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-stone-600">Moldando o Futuro da Escrita</p>
+            </div>
+
+            <!-- Divider -->
+            <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-stone-800 to-transparent mb-4"></div>
+
+            <!-- Bottom Links -->
+            <div class="w-full flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-sans font-light">
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Termos</a>
+                    <a href="#" class="hover:text-white transition-colors">Contato VIP</a>
+                </div>
+                
+                <div>
+                    <p class="text-stone-600 text-[9px] md:text-xs">&copy;Desenvolvido por Studio Elephill. All rights reserved.</p>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-stone-900 border border-white/5 hover:bg-white hover:text-black text-stone-400 transition-all duration-300">
+                        <iconify-icon icon="fe:instagram" class="text-base"></iconify-icon>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-stone-900 border border-white/5 hover:bg-white hover:text-black text-stone-400 transition-all duration-300">
+                        <iconify-icon icon="fe:twitter" class="text-base"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
     <!-- SCRIPTS -->
-    <script>
-        // 1. Initialize Lenis Smooth Scroll Setup (Apple/Premium feel)
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: 'vertical',
-            gestureDirection: 'vertical',
-            smooth: true,
-            mouseMultiplier: 1.0,
-            smoothTouch: false,
-            touchMultiplier: 2,
-        });
-
-        // Link Lenis to RAF and GSAP ScrollTrigger
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
-        gsap.ticker.lagSmoothing(0);
-
-        // 2. Prepare Typography Reveals using SplitType
-        const headline = new SplitType('.hero-headline', { types: 'lines, words, chars' });
-
-        // 3. Main DOM Loaded Logic
-        document.addEventListener("DOMContentLoaded", () => {
-            gsap.registerPlugin(ScrollTrigger);
-
-            const video = document.getElementById("hero-video");
-            const loader = document.querySelector(".video-loader");
-            const progressBar = document.getElementById("scroll-progress");
-
-            // Make elements visible for GSAP
-            gsap.set(".hero-headline, .hero-desc, .hero-ctas, .hero-eyebrow-text, .hero-editorial, .hero-scroll-indicator", { visibility: "visible" });
-
-            // Set initial states for entrance animations (With Blur based on Aura System)
-            gsap.set(headline.chars, { y: 115, opacity: 0, filter: "blur(8px)" });
-            gsap.set(".hero-eyebrow-text", { y: 20, opacity: 0, filter: "blur(8px)" });
-            gsap.set(".hero-desc", { y: 30, opacity: 0, filter: "blur(12px)" });
-            gsap.set(".hero-ctas", { y: 40, opacity: 0, filter: "blur(10px)" });
-            gsap.set(".hero-editorial, .hero-scroll-indicator", { opacity: 0 });
-
-            // ENTRANCE TIMELINE
-            const entranceTl = gsap.timeline({ delay: 0.1 });
-
-            entranceTl.to(".hero-eyebrow-text", {
-                y: 0,
-                opacity: 1,
-                filter: "blur(0px)",
-                duration: 1.2,
-                ease: "expo.out"
-            })
-                .to(headline.chars, {
-                    y: 0,
-                    opacity: 1,
-                    filter: "blur(0px)",
-                    duration: 1.2,
-                    stagger: 0.02,
-                    ease: "expo.out"
-                }, "-=1.0")
-                .to(".hero-desc", {
-                    y: 0,
-                    opacity: 1,
-                    filter: "blur(0px)",
-                    duration: 1.4,
-                    ease: "expo.out"
-                }, "-=0.9")
-                .to(".hero-ctas", {
-                    y: 0,
-                    opacity: 1,
-                    filter: "blur(0px)",
-                    duration: 1.4,
-                    ease: "expo.out"
-                }, "-=1.2")
-                .to(".hero-scroll-indicator, .hero-editorial", {
-                    opacity: 1,
-                    duration: 1.5,
-                    ease: "power2.out"
-                }, "-=1.0");
-
-            // HIGH PERFORMANCE VIDEO SCROLL-SCRUBBING LOGIC (RequestAnimationFrame Pattern)
-            const setupVideoScrub = () => {
-                video.style.opacity = "1";
-                if (loader) {
-                    gsap.to(loader, { opacity: 0, duration: 0.5, onComplete: () => loader.style.display = "none" });
-                }
-
-                // We use an object to tween visually, instead of directly pushing values to the video API.
-                // This allows GSAP to handle the easing and decoupling from immediate scroll events.
-                let videoObj = { currentTime: 0 };
-
-                // Force the video into memory by playing and immediately pausing. 
-                // This step is crucial for WebKit (Safari/iOS) decoder performance.
-                const playPromise = video.play();
-                if (playPromise !== undefined) {
-                    playPromise.then(() => {
-                        video.pause();
-                    }).catch(() => { });
-                }
-
-                ScrollTrigger.create({
-                    trigger: "#hero-track",
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 1.2, // Increased scrub smoothing
-                    onUpdate: (self) => {
-                        // Fill Side Progress Bar
-                        if (progressBar) {
-                            progressBar.style.height = `${self.progress * 100}%`;
-                        }
-                    },
-                    animation: gsap.to(videoObj, {
-                        currentTime: video.duration || 5,
-                        ease: "none",
-                        onUpdate: () => {
-                            // Only update video if it's ready, prevents DOM Exception 11
-                            if (video.readyState >= 2) {
-                                video.currentTime = videoObj.currentTime;
-                            }
-                        }
-                    })
-                });
-
-                // Parallax/Fade out Text while scrolling to focus entirely on the video product (With individual Stagger and Blur Out)
-                gsap.to(".hero-content-block > *", {
-                    y: -150,
-                    opacity: 0,
-                    filter: "blur(12px)",
-                    ease: "none",
-                    stagger: 0.08, // This makes the elements exit one by one
-                    scrollTrigger: {
-                        trigger: "#hero-track",
-                        start: "top top",
-                        end: "25% top",
-                        scrub: true
-                    }
-                });
-
-                // Also fade the mobile scroll indicator (With subtle blur out)
-                gsap.to(".hero-scroll-indicator, .hero-editorial", {
-                    opacity: 0,
-                    filter: "blur(4px)",
-                    scrollTrigger: {
-                        trigger: "#hero-track",
-                        start: "top top",
-                        end: "5% top",
-                        scrub: true
-                    }
-                });
-            };
-
-            // Force load to get metadata needed for scroll-duration mapping
-            video.load();
-
-            // Wait for enough data to scrub smoothly
-            video.addEventListener("loadeddata", () => {
-                setupVideoScrub();
-            });
-
-            // Failsafe if event fires early or fails
-            setTimeout(() => {
-                if (video.readyState >= 1) setupVideoScrub();
-            }, 2500);
-        });
-    </script>
+    <script src="assets/js/app.js"></script>
 </body>
 
 </html>
